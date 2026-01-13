@@ -1,0 +1,23 @@
+{
+  "name": "lucky-looper",
+  "version": "1.0.0",
+  "description": "Educational lottery smart contract with UUPS proxy pattern for Sepolia testnet",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "verify:sepolia": "hardhat verify --network sepolia"
+  },
+  "keywords": [
+    "ethereum",
+    "smart-contract",
+    "lottery",
+    "solidity",
+    "upgradeable",
+    "uups",
+    "sepolia"
+  ],
+  "author": "",
+  "license": "MIT"
+}
