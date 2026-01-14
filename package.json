@@ -5,6 +5,9 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
+    "test:grep": "hardhat test --grep",
+    "test:gas": "REPORT_GAS=true hardhat test",
+    "typecheck": "tsc --noEmit",
     "coverage": "hardhat coverage",
     "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
     "verify:sepolia": "hardhat verify --network sepolia"
@@ -37,6 +40,7 @@
     "@typechain/ethers-v6": "^0.5.0",
     "@typechain/hardhat": "^9.0.0",
     "@types/chai": "^4.2.0",
+    "@types/minimatch": "^6.0.0",
     "@types/mocha": "^10.0.0",
     "@types/node": "^20",
     "chai": "^4.3.10",
@@ -48,6 +52,6 @@
     "solidity-coverage": "0.8.17",
     "ts-node": "^10.9.0",
     "typechain": "^8.3.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.9.3"
   }
 }

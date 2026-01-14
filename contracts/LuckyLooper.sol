@@ -58,6 +58,13 @@ contract LuckyLooper is
     // Prize claim tracking
     mapping(uint16 => uint40) public prizeClaimDeadline;
 
+    // Round prize tracking (per-round)
+    mapping(uint16 => address) public roundWinners;
+    mapping(uint16 => uint64) public unclaimedPrizes;
+
+    // Current round fee tracking (to prevent withdrawal of fees that may need to be refunded)
+    uint64 public currentRoundFees;
+
     // Events
     event RoundStarted(uint256 indexed roundId);
     event TicketBought(uint256 indexed roundId, address indexed participant);
@@ -77,6 +84,7 @@ contract LuckyLooper is
     error NothingToClaim();
     error TransferFailed();
     error TooEarlyToClaim();
+    error NotRoundWinner();
 
     /// @custom:oz-upgrades-unsafe-allow constructor
     constructor() {
@@ -114,6 +122,7 @@ contract LuckyLooper is
 
         uint64 fee = (ticketPrice * ownerFeePercent) / 100;
         ownerFees += fee;
+        currentRoundFees += fee;
         prizePool += ticketPrice - fee;
 
         _participants[currentRoundId].push(msg.sender);
@@ -139,19 +148,23 @@ contract LuckyLooper is
 
         roundWinner = winner;
         roundState = RoundState.COMPLETED;
-        pendingPrize[winner] += prize;
+        roundWinners[currentRoundId] = winner;
+        unclaimedPrizes[currentRoundId] = prize;
         prizeClaimDeadline[currentRoundId] = uint40(block.timestamp + UNCLAIMED_TIMEOUT);
+        currentRoundFees = 0;
 
         emit WinnerSelected(currentRoundId, winner, prize);
 
         _startNewRound();
     }
 
-    function claimPrize() external nonReentrant {
-        uint256 amount = pendingPrize[msg.sender];
+    function claimPrize(uint16 roundId) external nonReentrant {
+        if (roundWinners[roundId] != msg.sender) revert NotRoundWinner();
+
+        uint256 amount = unclaimedPrizes[roundId];
         if (amount == 0) revert NothingToClaim();
 
-        delete pendingPrize[msg.sender];
+        delete unclaimedPrizes[roundId];
 
         (bool success, ) = msg.sender.call{value: amount}("");
         if (!success) revert TransferFailed();
@@ -169,9 +182,9 @@ contract LuckyLooper is
         roundState = RoundState.CANCELLED;
 
         // Return full ticket price (including fee)
-        uint64 fee = (ticketPrice * ownerFeePercent) / 100;
         uint256 participantCount = roundParticipants.length;
-        ownerFees -= uint64(participantCount) * fee;
+        ownerFees -= currentRoundFees;
+        currentRoundFees = 0;
 
         for (uint256 i = 0; i < participantCount; i++) {
             pendingRefund[roundParticipants[i]] += ticketPrice;
@@ -195,10 +208,10 @@ contract LuckyLooper is
     }
 
     function withdrawFees() external onlyOwner nonReentrant {
-        uint256 amount = ownerFees;
+        uint64 amount = ownerFees - currentRoundFees;
         if (amount == 0) revert NothingToClaim();
 
-        delete ownerFees;
+        ownerFees = currentRoundFees;
 
         (bool success, ) = msg.sender.call{value: amount}("");
         if (!success) revert TransferFailed();
@@ -206,13 +219,15 @@ contract LuckyLooper is
         emit FeesWithdrawn(msg.sender, amount);
     }
 
-    function claimUnclaimedPrize(uint16 roundId, address winner) external onlyOwner nonReentrant {
-        if (block.timestamp < prizeClaimDeadline[roundId]) revert TooEarlyToClaim();
+    function claimUnclaimedPrize(uint16 roundId) external onlyOwner nonReentrant {
+        uint40 deadline = prizeClaimDeadline[roundId];
+        if (deadline == 0) revert NothingToClaim();
+        if (block.timestamp < deadline) revert TooEarlyToClaim();
 
-        uint256 amount = pendingPrize[winner];
+        uint256 amount = unclaimedPrizes[roundId];
         if (amount == 0) revert NothingToClaim();
 
-        delete pendingPrize[winner];
+        delete unclaimedPrizes[roundId];
 
         (bool success, ) = msg.sender.call{value: amount}("");
         if (!success) revert TransferFailed();
@@ -250,6 +265,7 @@ contract LuckyLooper is
         currentRoundId++;
         roundStartTime = uint40(block.timestamp);
         prizePool = 0;
+        currentRoundFees = 0;
         roundState = RoundState.ACTIVE;
         roundWinner = address(0);
 

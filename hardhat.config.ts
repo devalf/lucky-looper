@@ -1,8 +1,9 @@
-require("@nomicfoundation/hardhat-toolbox");
-require("@openzeppelin/hardhat-upgrades");
-require("hardhat-gas-reporter");
-require("solidity-coverage");
-require("dotenv").config();
+import "@nomicfoundation/hardhat-toolbox";
+import "@openzeppelin/hardhat-upgrades";
+import "hardhat-gas-reporter";
+import "solidity-coverage";
+import "dotenv/config";
+import { HardhatUserConfig } from "hardhat/config";
 
 const {
   PRIVATE_KEY = "",
@@ -15,8 +16,7 @@ const {
 
 const chainId = parseInt(CHAIN_ID);
 
-/** @type import('hardhat/config').HardhatUserConfig */
-module.exports = {
+const config: HardhatUserConfig = {
   solidity: {
     version: "0.8.33",
     settings: {
@@ -60,3 +60,5 @@ module.exports = {
     artifacts: "./artifacts",
   },
 };
+
+export default config;
