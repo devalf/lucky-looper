@@ -107,8 +107,6 @@ contract LuckyLooper is
 
     function _authorizeUpgrade(address) internal override onlyOwner {}
 
-    // ============ Main Functions ============
-
     function buyTicket() external payable nonReentrant {
         if (roundState != RoundState.ACTIVE) revert RoundNotActive();
         if (msg.value != ticketPrice) revert WrongTicketPrice();
@@ -155,8 +153,8 @@ contract LuckyLooper is
 
         delete pendingPrize[msg.sender];
 
-        (bool ok, ) = msg.sender.call{value: amount}("");
-        if (!ok) revert TransferFailed();
+        (bool success, ) = msg.sender.call{value: amount}("");
+        if (!success) revert TransferFailed();
 
         emit PrizeClaimed(msg.sender, amount);
     }
@@ -170,10 +168,13 @@ contract LuckyLooper is
 
         roundState = RoundState.CANCELLED;
 
-        // Return funds (minus fee already taken)
-        uint64 refundAmount = ticketPrice - (ticketPrice * ownerFeePercent) / 100;
-        for (uint256 i = 0; i < roundParticipants.length; i++) {
-            pendingRefund[roundParticipants[i]] += refundAmount;
+        // Return full ticket price (including fee)
+        uint64 fee = (ticketPrice * ownerFeePercent) / 100;
+        uint256 participantCount = roundParticipants.length;
+        ownerFees -= uint64(participantCount) * fee;
+
+        for (uint256 i = 0; i < participantCount; i++) {
+            pendingRefund[roundParticipants[i]] += ticketPrice;
         }
 
         emit RoundCancelled(currentRoundId);
@@ -187,13 +188,11 @@ contract LuckyLooper is
 
         delete pendingRefund[msg.sender];
 
-        (bool ok, ) = msg.sender.call{value: amount}("");
-        if (!ok) revert TransferFailed();
+        (bool success, ) = msg.sender.call{value: amount}("");
+        if (!success) revert TransferFailed();
 
         emit RefundClaimed(msg.sender, amount);
     }
-
-    // ============ Owner Functions ============
 
     function withdrawFees() external onlyOwner nonReentrant {
         uint256 amount = ownerFees;
@@ -201,8 +200,8 @@ contract LuckyLooper is
 
         delete ownerFees;
 
-        (bool ok, ) = msg.sender.call{value: amount}("");
-        if (!ok) revert TransferFailed();
+        (bool success, ) = msg.sender.call{value: amount}("");
+        if (!success) revert TransferFailed();
 
         emit FeesWithdrawn(msg.sender, amount);
     }
@@ -215,10 +214,21 @@ contract LuckyLooper is
 
         delete pendingPrize[winner];
 
-        (bool ok, ) = msg.sender.call{value: amount}("");
-        if (!ok) revert TransferFailed();
+        (bool success, ) = msg.sender.call{value: amount}("");
+        if (!success) revert TransferFailed();
     }
 
+    /**
+     * @notice Update lottery configuration parameters
+     * @dev Can only be called when current round has no participants.
+     *
+     * KNOWN LIMITATION: In high-activity scenarios, the window to update config
+     * may be extremely short (milliseconds between rounds) or non-existent if bots
+     * immediately buy tickets after RoundStarted event.
+     *
+     * TODO V2: Implement MAINTENANCE state that pauses ticket purchases,
+     * allowing guaranteed config updates. Similar to banking maintenance windows.
+     */
     function updateConfig(
         uint64 _ticketPrice,
         uint32 _drawInterval,
@@ -236,8 +246,6 @@ contract LuckyLooper is
         ownerFeePercent = _ownerFeePercent;
     }
 
-    // ============ Internal ============
-
     function _startNewRound() internal {
         currentRoundId++;
         roundStartTime = uint40(block.timestamp);
@@ -247,10 +255,6 @@ contract LuckyLooper is
 
         emit RoundStarted(currentRoundId);
     }
-
-    // _cleanup() removed - no longer needed with per-round mappings
-
-    // ============ View ============
 
     function getParticipants() external view returns (address[] memory) {
         return _participants[currentRoundId];
