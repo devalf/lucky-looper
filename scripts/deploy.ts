@@ -26,9 +26,9 @@ interface DeploymentResult {
 }
 
 const DEFAULT_CONFIG: DeploymentConfig = {
-  ticketPrice: ethers.parseEther("0.01"),
+  ticketPrice: ethers.parseEther("0.005"),
   drawInterval: 60 * 60, // 1 hour
-  minParticipants: 2,
+  minParticipants: 5,
   ownerFeePercent: 5,
 };
 

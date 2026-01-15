@@ -4,6 +4,7 @@ yarn.lock
 package-lock.json
 
 # Environment variables
+.env.local
 .env.sepolia
 .env.production
 

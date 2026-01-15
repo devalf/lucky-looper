@@ -6,7 +6,6 @@ import "dotenv/config";
 import { HardhatUserConfig } from "hardhat/config";
 
 const {
-  PRIVATE_KEY = "",
   RPC_URL = "",
   CHAIN_ID = "11155111",
   ETHERSCAN_API_KEY = "",
@@ -15,6 +14,18 @@ const {
 } = process.env;
 
 const chainId = parseInt(CHAIN_ID);
+
+// Collect all PRIVATE_KEY_X accounts (PRIVATE_KEY_1 = owner, PRIVATE_KEY_2-5 = test accounts)
+const getAccounts = (): string[] => {
+  const accounts: string[] = [];
+  for (let i = 1; i <= 10; i++) {
+    const key = process.env[`PRIVATE_KEY_${i}`];
+    if (key && key.length > 0) {
+      accounts.push(key);
+    }
+  }
+  return accounts;
+};
 
 const config: HardhatUserConfig = {
   solidity: {
@@ -37,14 +48,12 @@ const config: HardhatUserConfig = {
     },
     sepolia: {
       url: RPC_URL,
-      accounts: PRIVATE_KEY ? [PRIVATE_KEY] : [],
+      accounts: getAccounts(),
       chainId: chainId,
     },
   },
   etherscan: {
-    apiKey: {
-      sepolia: ETHERSCAN_API_KEY,
-    },
+    apiKey: ETHERSCAN_API_KEY,
   },
   gasReporter: {
     enabled: REPORT_GAS === "true",

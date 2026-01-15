@@ -1,0 +1,322 @@
+{
+  "manifestVersion": "3.2",
+  "proxies": [
+    {
+      "address": "0x8951AD20882BDBFE42b3Dea264193BeCaE670e4b",
+      "txHash": "0x3808008bdc2e22f328dfd1da8ccc23fbaf5f168fdf4e3b8db59e90a9c0c7e015",
+      "kind": "uups"
+    }
+  ],
+  "impls": {
+    "f199fba9344159b50a8d36405c56e9fe33ce6e0f574baceb491762ef3aa246b8": {
+      "address": "0x08DD65902C7574aa26Bf237f84b48e5BC3A9ACE4",
+      "txHash": "0xe427b07541e65f77bd0e6f11bffc61ae41e5dc42161b746649e8a3480220fecc",
+      "layout": {
+        "solcVersion": "0.8.33",
+        "storage": [
+          {
+            "label": "ticketPrice",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint64",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:28"
+          },
+          {
+            "label": "drawInterval",
+            "offset": 8,
+            "slot": "0",
+            "type": "t_uint32",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:29"
+          },
+          {
+            "label": "minParticipants",
+            "offset": 12,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:30"
+          },
+          {
+            "label": "ownerFeePercent",
+            "offset": 13,
+            "slot": "0",
+            "type": "t_uint8",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:31"
+          },
+          {
+            "label": "currentRoundId",
+            "offset": 14,
+            "slot": "0",
+            "type": "t_uint16",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:34"
+          },
+          {
+            "label": "roundStartTime",
+            "offset": 16,
+            "slot": "0",
+            "type": "t_uint40",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:35"
+          },
+          {
+            "label": "prizePool",
+            "offset": 21,
+            "slot": "0",
+            "type": "t_uint64",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:36"
+          },
+          {
+            "label": "roundState",
+            "offset": 29,
+            "slot": "0",
+            "type": "t_enum(RoundState)1579",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:37"
+          },
+          {
+            "label": "roundWinner",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_address",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:40"
+          },
+          {
+            "label": "ownerFees",
+            "offset": 20,
+            "slot": "1",
+            "type": "t_uint64",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:43"
+          },
+          {
+            "label": "_participants",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_mapping(t_uint16,t_array(t_address)dyn_storage)",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:51"
+          },
+          {
+            "label": "_hasParticipated",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_mapping(t_uint16,t_mapping(t_address,t_bool))",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:52"
+          },
+          {
+            "label": "pendingPrize",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_mapping(t_address,t_uint64)",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:55"
+          },
+          {
+            "label": "pendingRefund",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_mapping(t_address,t_uint64)",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:56"
+          },
+          {
+            "label": "prizeClaimDeadline",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_mapping(t_uint16,t_uint40)",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:59"
+          },
+          {
+            "label": "roundWinners",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_mapping(t_uint16,t_address)",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:62"
+          },
+          {
+            "label": "unclaimedPrizes",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_mapping(t_uint16,t_uint64)",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:63"
+          },
+          {
+            "label": "currentRoundFees",
+            "offset": 0,
+            "slot": "9",
+            "type": "t_uint64",
+            "contract": "LuckyLooper",
+            "src": "contracts/LuckyLooper.sol:66"
+          }
+        ],
+        "types": {
+          "t_address": {
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "t_bool": {
+            "label": "bool",
+            "numberOfBytes": "1"
+          },
+          "t_struct(InitializableStorage)86_storage": {
+            "label": "struct Initializable.InitializableStorage",
+            "members": [
+              {
+                "label": "_initialized",
+                "type": "t_uint64",
+                "offset": 0,
+                "slot": "0"
+              },
+              {
+                "label": "_initializing",
+                "type": "t_bool",
+                "offset": 8,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(OwnableStorage)14_storage": {
+            "label": "struct OwnableUpgradeable.OwnableStorage",
+            "members": [
+              {
+                "label": "_owner",
+                "type": "t_address",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_struct(ReentrancyGuardStorage)266_storage": {
+            "label": "struct ReentrancyGuardUpgradeable.ReentrancyGuardStorage",
+            "members": [
+              {
+                "label": "_status",
+                "type": "t_uint256",
+                "offset": 0,
+                "slot": "0"
+              }
+            ],
+            "numberOfBytes": "32"
+          },
+          "t_uint256": {
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "t_uint64": {
+            "label": "uint64",
+            "numberOfBytes": "8"
+          },
+          "t_array(t_address)dyn_storage": {
+            "label": "address[]",
+            "numberOfBytes": "32"
+          },
+          "t_enum(RoundState)1579": {
+            "label": "enum LuckyLooper.RoundState",
+            "members": [
+              "ACTIVE",
+              "COMPLETED",
+              "CANCELLED"
+            ],
+            "numberOfBytes": "1"
+          },
+          "t_mapping(t_address,t_bool)": {
+            "label": "mapping(address => bool)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_address,t_uint64)": {
+            "label": "mapping(address => uint64)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint16,t_address)": {
+            "label": "mapping(uint16 => address)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint16,t_array(t_address)dyn_storage)": {
+            "label": "mapping(uint16 => address[])",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint16,t_mapping(t_address,t_bool))": {
+            "label": "mapping(uint16 => mapping(address => bool))",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint16,t_uint40)": {
+            "label": "mapping(uint16 => uint40)",
+            "numberOfBytes": "32"
+          },
+          "t_mapping(t_uint16,t_uint64)": {
+            "label": "mapping(uint16 => uint64)",
+            "numberOfBytes": "32"
+          },
+          "t_uint16": {
+            "label": "uint16",
+            "numberOfBytes": "2"
+          },
+          "t_uint32": {
+            "label": "uint32",
+            "numberOfBytes": "4"
+          },
+          "t_uint40": {
+            "label": "uint40",
+            "numberOfBytes": "5"
+          },
+          "t_uint8": {
+            "label": "uint8",
+            "numberOfBytes": "1"
+          }
+        },
+        "namespaces": {
+          "erc7201:openzeppelin.storage.ReentrancyGuard": [
+            {
+              "contract": "ReentrancyGuardUpgradeable",
+              "label": "_status",
+              "type": "t_uint256",
+              "src": "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol:43",
+              "offset": 0,
+              "slot": "0"
+            }
+          ],
+          "erc7201:openzeppelin.storage.Ownable": [
+            {
+              "contract": "OwnableUpgradeable",
+              "label": "_owner",
+              "type": "t_address",
+              "src": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol:24",
+              "offset": 0,
+              "slot": "0"
+            }
+          ],
+          "erc7201:openzeppelin.storage.Initializable": [
+            {
+              "contract": "Initializable",
+              "label": "_initialized",
+              "type": "t_uint64",
+              "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:69",
+              "offset": 0,
+              "slot": "0"
+            },
+            {
+              "contract": "Initializable",
+              "label": "_initializing",
+              "type": "t_bool",
+              "src": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol:73",
+              "offset": 8,
+              "slot": "0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
