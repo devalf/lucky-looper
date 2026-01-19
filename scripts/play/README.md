@@ -30,6 +30,14 @@ This will:
 
 ## Individual Scripts
 
+### Check Balances
+
+```bash
+npx hardhat run scripts/play/balances.ts --network localhost
+```
+
+Shows ETH balances of all accounts and the contract.
+
 ### Check Status
 
 ```bash
@@ -110,6 +118,7 @@ npx hardhat run scripts/play/status.ts --network localhost
 
 | Script | localhost | sepolia |
 |--------|-----------|---------|
+| balances | Yes | Yes |
 | status | Yes | Yes |
 | buy-ticket | Yes | Yes |
 | time-travel | Yes | No |
