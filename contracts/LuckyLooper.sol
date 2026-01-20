@@ -24,22 +24,18 @@ contract LuckyLooper is
     uint32 public constant UNCLAIMED_TIMEOUT = 30 days;
     uint8 public constant MAX_FEE_PERCENT = 20;
 
-    // Slot 0: Config (64 + 32 + 8 + 8 = 112 bits) - packed in one slot
     uint64 public ticketPrice;
     uint32 public drawInterval;
     uint8 public minParticipants;
     uint8 public ownerFeePercent;
 
-    // Slot 1: Round state (16 + 40 + 64 + 8 = 128 bits) - packed in one slot
     uint16 public currentRoundId;
     uint40 public roundStartTime;
     uint64 public prizePool;
     RoundState public roundState; // 8 bits
 
-    // Slot 2: address (160 bits)
     address public roundWinner;
 
-    // Slot 3: Balances
     uint64 public ownerFees;
 
     // Dynamic - per round data (gas efficient: no delete needed)
